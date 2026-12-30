@@ -1,0 +1,14 @@
+# Articles complets : on ne les redistribue pas
+data/articles_*.json
+results/annotations/*.xlsx
+results/demo/
+# Fichiers temporaires
+__pycache__/
+.ipynb_checkpoints/
+*.tmp
+# Donnees et modeles trop gros
+*.tar.bz2
+*.safetensors
+# Notes personnelles
+START_HERE.md
+DIFFERENCES.md

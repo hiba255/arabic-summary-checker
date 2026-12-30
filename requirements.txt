@@ -1,0 +1,14 @@
+# Versions relevees le 30/12/2026 dans la liste officielle de Google Colab
+# (github.com/googlecolab/backend-info), sauf bitsandbytes et rouge-score (pypi.org).
+# torch n'est pas dans la liste : Colab et Kaggle fournissent deja
+# la version adaptee a leur GPU. La changer casserait l'installation.
+transformers==5.24.1      # charge Fanar et le modele NLI
+accelerate==1.16.0        # place le modele sur le GPU
+bitsandbytes==0.51.0      # charge Fanar en 4 bits pour tenir sur le T4
+scikit-learn==1.6.1       # TF-IDF, similarite cosinus, kappa
+pandas==2.2.3             # tableaux
+openpyxl==3.1.5           # lit et ecrit les fichiers Excel a remplir
+matplotlib==3.10.0        # figures
+PyYAML==6.0.5             # lit config.yaml
+rouge-score==0.1.2        # metrique ROUGE
+gradio==6.34.0            # page de demonstration

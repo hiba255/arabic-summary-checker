@@ -1,0 +1,78 @@
+# ============================================================
+# TOUS LES REGLAGES DU PROJET SONT ICI (et nulle part ailleurs)
+# ============================================================
+
+# La graine fixe le hasard : meme graine = memes tirages.
+graine: 42
+
+# ---------- Donnees ----------
+donnees:
+  depot: "csebuetnlp/xlsum"
+  fichier: "data/arabic_XLSum_v2.0.tar.bz2"
+  # La revision et l'empreinte garantissent que l'on utilise toujours le meme fichier.
+  revision: "30fece425f9a3866e04321773ca7a80056d55ca6"
+  sha256: "371a07df0f89d83c2ca330f56ba33cc4cd39c1b532d6886910c97dfbacfdf2b7"
+  # Disque de Colab (rapide). Drive garde seulement l'echantillon.
+  dossier_local: "/content/xlsum"
+  mots_min: 100
+  mots_max: 1000
+  nombre_dev: 10
+  nombre_test: 40
+  # Deux articles qui partagent plus de 50 % de leurs mots sont des quasi-doublons.
+  seuil_doublon: 0.5
+
+# ---------- Taille de l'experience ----------
+# PLAN B : 25 et 3 au lieu de 40 et 5. A decider AVANT le gel (notebook 02).
+articles_test_utilises: 40
+articles_repetitions: 5
+
+# ---------- Modele qui ecrit (LLM) ----------
+# PLAN B : remplacer "fanar" par "qwen".
+llm_choisi: "fanar"
+llm_disponibles:
+  fanar:
+    nom: "QCRI/Fanar-1-9B-Instruct"
+    revision: "d30938d0efb1fd251727ee96df6987802ff84662"
+  qwen:
+    nom: "Qwen/Qwen2.5-7B-Instruct"
+    revision: "a09a35458c702b33eeacc393d103063234e8bc28"
+
+generation:
+  contexte_max: 4096        # limite de Fanar, article + reponse
+  tokens_resume: 350        # longueur maximale d'un resume
+  tokens_phrase: 120        # longueur maximale d'une phrase corrigee
+  temperature_principale: 0 # 0 = toujours le mot le plus probable, donc stable
+  temperature_repetitions: 0.3
+  top_k: 50
+  graines_repetitions: [1, 2, 3]
+
+# ---------- Verificateur ----------
+nli:
+  nom: "MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7"
+  revision: "b5113eb38ab63efdd7f280f8c144ea8b13f978ce"
+  tokens_max: 512
+passages:
+  nombre: 3
+  ngrammes: [3, 5]          # suites de 3 a 5 caracteres
+
+# ---------- Choix du seuil (notebook 02) ----------
+seuil:
+  minimum: 0.05
+  maximum: 0.95
+  pas: 0.05
+# false : on essaie. true : on gele les reglages pour toujours.
+geler_les_reglages: false
+
+# ---------- Annotation ----------
+part_seconde_annotation: 0.2   # 20 % des resumes : 24 sur 120
+types_erreur: ["nombre", "nom", "date", "invention", "sens"]
+# true seulement si tu as relu les contradictions affichees par le notebook 04.
+contradictions_relues: false
+
+# ---------- Statistiques ----------
+bootstrap_tirages: 10000
+baisse_couverture_max: 0.10    # critere de reussite, fixe avant les resultats
+
+# ---------- Demonstration ----------
+# Article de developpement montre par le bouton "exemple prepare" (D01 a D10).
+article_demo: "D01"
