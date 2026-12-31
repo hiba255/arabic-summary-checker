@@ -123,7 +123,6 @@ Si Fanar échoue aussi sur Kaggle : `llm_choisi: "qwen"` dans `config.yaml`, pui
 - La vérification d'une phrase dépend des 3 passages trouvés : un mauvais passage donne une fausse alerte.
 - Une phrase non signalée n'est pas garantie exacte.
 
-## Références et attribution
 
-Les appels aux modèles suivent les exemples de leurs fiches Hugging Face. Une partie importante du code
-a été écrite avec l'aide de Claude (Anthropic) : voir la déclaration d'usage de l'IA dans le rapport.
+
+
