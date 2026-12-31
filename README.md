@@ -1,6 +1,6 @@
 # Détection et correction des erreurs factuelles dans les résumés arabes
 
-Projet semestriel NLP 2026-2027. Hiba Ben Selma, DS G2. Enseignant : Dr Nizar Omheni.
+
 
 **Question :** vérifier chaque phrase d'un résumé, puis corriger seulement les phrases douteuses,
 réduit-il les erreurs factuelles sans perdre les informations importantes ?
